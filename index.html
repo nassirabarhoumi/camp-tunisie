@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Camp d'été Robotique en Tunisie — Les Petits Génies de la Robotique</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0a0e1a;--bg2:#0f1526;--bg3:#141c35;
+  --accent:#00d4ff;--accent2:#ff6b35;--accent3:#7c3aed;
+  --gold:#ffd700;--green:#00ff88;
+  --text:#e8eaf6;--muted:#8892b0;--card:#141c35;--border:rgba(0,212,255,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Exo 2',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(1px 1px at 10% 15%,rgba(255,255,255,.6),transparent),
+  radial-gradient(1px 1px at 55% 20%,rgba(255,255,255,.7),transparent),
+  radial-gradient(1.5px 1.5px at 82% 35%,rgba(255,255,255,.8),transparent),
+  radial-gradient(1px 1px at 5% 55%,rgba(255,255,255,.4),transparent),
+  radial-gradient(1px 1px at 70% 80%,rgba(255,255,255,.5),transparent);
+  pointer-events:none;z-index:0;}
+
+/* ===== HERO ===== */
+header{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.2rem;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,212,255,.12),transparent 70%),radial-gradient(ellipse 50% 40% at 80% 80%,rgba(124,58,237,.1),transparent 60%),var(--bg);overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.05) 1px,transparent 1px);background-size:50px 50px;animation:gridPulse 8s ease-in-out infinite;}
+@keyframes gridPulse{0%,100%{opacity:.5}50%{opacity:1}}
+.logo-img{width:165px;height:auto;position:relative;z-index:1;filter:drop-shadow(0 0 25px rgba(0,212,255,.35));animation:float 5s ease-in-out infinite, fadeDown 1s ease both;background:rgba(255,255,255,.96);border-radius:50%;padding:8px;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.badge-top{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:4px;color:var(--accent);border:1px solid var(--border);border-radius:20px;padding:.45rem 1.3rem;margin:1.5rem 0 1rem;position:relative;z-index:1;animation:fadeDown .8s ease both;}
+h1.brand{font-family:'Orbitron',sans-serif;font-size:clamp(1.8rem,5vw,3.4rem);font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent3),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.12;margin-bottom:.5rem;position:relative;z-index:1;animation:fadeUp 1s ease .3s both;}
+.brand-sub{font-family:'Orbitron',sans-serif;font-size:clamp(.7rem,2vw,1rem);color:var(--accent);letter-spacing:3px;position:relative;z-index:1;animation:fadeUp 1s ease .4s both;}
+.hero-tagline{font-size:clamp(.95rem,1.8vw,1.2rem);color:var(--text);margin:1.4rem auto;max-width:600px;font-weight:300;line-height:1.6;position:relative;z-index:1;animation:fadeUp 1s ease .6s both;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:1.2rem 0;position:relative;z-index:1;animation:fadeUp 1s ease .8s both;}
+.tag{background:rgba(0,212,255,.08);border:1px solid var(--border);border-radius:8px;padding:.45rem 1rem;font-size:.82rem;color:var(--accent);font-family:'Space Mono',monospace;letter-spacing:1px;}
+.cta-hero{display:inline-block;margin-top:1.4rem;background:linear-gradient(135deg,var(--accent2),var(--gold));color:#0a0e1a;font-family:'Orbitron',sans-serif;font-weight:700;font-size:1rem;text-decoration:none;padding:.95rem 2.4rem;border-radius:40px;box-shadow:0 8px 30px rgba(255,107,53,.4);position:relative;z-index:1;transition:transform .25s,box-shadow .25s;animation:fadeUp 1s ease 1s both;}
+.cta-hero:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 40px rgba(255,107,53,.55);}
+
+/* ===== NAV ===== */
+nav{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:.7rem 1rem;}
+.nav-inner{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;max-width:1000px;margin:0 auto;}
+nav a{color:var(--muted);text-decoration:none;font-size:.75rem;font-family:'Space Mono',monospace;letter-spacing:1px;padding:.35rem .7rem;border-radius:4px;border:1px solid transparent;transition:.3s;}
+nav a:hover{color:var(--accent);border-color:var(--border);background:rgba(0,212,255,.05);}
+
+/* ===== SECTION ===== */
+section{position:relative;padding:4.5rem 1.5rem;max-width:1100px;margin:0 auto;z-index:1;}
+.section-header{text-align:center;margin-bottom:2.8rem;}
+.section-label{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--accent2);letter-spacing:4px;display:block;margin-bottom:.7rem;}
+.section-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.3rem,2.8vw,2rem);font-weight:700;color:var(--text);margin-bottom:.7rem;}
+.section-sub{color:var(--muted);font-size:.92rem;line-height:1.7;max-width:600px;margin:0 auto;}
+
+/* ===== QUICK INFO ===== */
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.2rem;max-width:1000px;margin:0 auto;}
+.qcard{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.6rem 1rem;text-align:center;position:relative;overflow:hidden;transition:transform .3s,border-color .3s;}
+.qcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent3));}
+.qcard:hover{transform:translateY(-5px);border-color:var(--border);}
+.qcard .ic{font-size:2.2rem;}
+.qcard .t{font-family:'Orbitron',sans-serif;font-size:1.1rem;color:var(--text);margin-top:.5rem;}
+.qcard .d{font-size:.8rem;color:var(--muted);margin-top:.3rem;}
+
+/* ===== ACTIVITIES ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:1.8rem;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.card.c1::before{background:linear-gradient(90deg,var(--accent2),var(--gold));}
+.card.c2::before{background:linear-gradient(90deg,var(--accent),var(--accent3));}
+.card.c3::before{background:linear-gradient(90deg,var(--green),var(--accent));}
+.card:hover{transform:translateY(-6px);border-color:rgba(0,212,255,.3);box-shadow:0 18px 50px rgba(0,0,0,.4),0 0 25px rgba(0,212,255,.08);}
+.card-icon{font-size:2.6rem;margin-bottom:.8rem;display:block;}
+.card-title{font-family:'Orbitron',sans-serif;font-size:1.05rem;color:var(--text);margin-bottom:.5rem;font-weight:700;}
+.card p{color:var(--muted);font-size:.85rem;line-height:1.6;}
+
+/* ===== SCHEDULE ===== */
+.sched-wrap{overflow-x:auto;border-radius:14px;border:1px solid rgba(255,255,255,.07);}
+table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:640px;}
+th,td{padding:.85rem .6rem;text-align:center;border-bottom:1px solid rgba(255,255,255,.05);}
+thead th{background:rgba(0,212,255,.08);color:var(--accent);font-family:'Orbitron',sans-serif;font-size:.82rem;letter-spacing:.5px;}
+tbody tr:hover{background:rgba(0,212,255,.03);}
+td.slot{font-family:'Space Mono',monospace;color:var(--muted);font-size:.75rem;white-space:nowrap;}
+.pill{display:inline-block;padding:.3rem .7rem;border-radius:20px;font-size:.72rem;font-weight:700;font-family:'Space Mono',monospace;}
+.p1{background:rgba(255,107,53,.14);color:#ff8c5a;border:1px solid rgba(255,107,53,.3);}
+.p2{background:rgba(0,212,255,.12);color:var(--accent);border:1px solid var(--border);}
+.p3{background:rgba(0,255,136,.12);color:var(--green);border:1px solid rgba(0,255,136,.3);}
+.p4{background:rgba(255,215,0,.12);color:var(--gold);border:1px solid rgba(255,215,0,.3);}
+.lunch{background:rgba(124,58,237,.08);color:var(--accent3);font-family:'Space Mono',monospace;font-size:.78rem;}
+.pause{background:rgba(255,215,0,.06);color:var(--gold);font-family:'Space Mono',monospace;font-size:.74rem;letter-spacing:1px;}
+
+/* ===== FINALE ===== */
+.finale{max-width:920px;margin:0 auto;text-align:center;background:linear-gradient(135deg,rgba(0,212,255,.08),rgba(124,58,237,.08));border:1px solid var(--border);border-radius:22px;padding:3rem 2rem;position:relative;overflow:hidden;}
+.finale .big{font-size:4rem;}
+.finale h2{font-family:'Orbitron',sans-serif;font-size:clamp(1.3rem,3vw,2rem);background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:.5rem 0;}
+.finale p{color:var(--muted);font-size:1rem;max-width:640px;margin:.6rem auto 0;line-height:1.7;}
+.finale .badge{display:inline-block;margin-top:1.5rem;background:linear-gradient(135deg,var(--green),var(--accent));color:#0a0e1a;font-family:'Orbitron',sans-serif;font-weight:700;font-size:.95rem;padding:.7rem 1.8rem;border-radius:40px;}
+
+/* ===== FORM ===== */
+.form-sec{background:linear-gradient(180deg,var(--bg2),var(--bg));}
+form{max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2.4rem 2rem;box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.row{display:flex;gap:1.2rem;flex-wrap:wrap;}
+.field{flex:1;min-width:220px;margin-bottom:1.2rem;}
+label{display:block;font-family:'Space Mono',monospace;font-weight:700;margin-bottom:.5rem;font-size:.78rem;color:var(--accent);letter-spacing:.5px;}
+label .req{color:var(--accent2);}
+input,select,textarea{width:100%;padding:.85rem 1rem;background:var(--bg);border:1px solid rgba(255,255,255,.1);border-radius:10px;font-size:.92rem;font-family:'Exo 2',sans-serif;color:var(--text);transition:border .2s,box-shadow .2s;}
+input::placeholder,textarea::placeholder{color:#4a5578;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,255,.12);}
+select option{background:var(--bg2);}
+.submit{width:100%;margin-top:.6rem;background:linear-gradient(135deg,var(--accent2),var(--gold));color:#0a0e1a;border:none;padding:1.1rem;font-size:1.05rem;font-weight:700;font-family:'Orbitron',sans-serif;border-radius:40px;cursor:pointer;box-shadow:0 8px 26px rgba(255,107,53,.4);transition:transform .2s,box-shadow .2s;letter-spacing:.5px;}
+.submit:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(255,107,53,.55);}
+.btn-row{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-row .submit{flex:1;min-width:230px;margin-top:.6rem;}
+.submit-email{background:linear-gradient(135deg,var(--accent),var(--accent3));color:#fff;box-shadow:0 8px 26px rgba(0,212,255,.35);}
+.submit-email:hover{box-shadow:0 12px 34px rgba(0,212,255,.5);}
+.submit-wa{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;box-shadow:0 8px 26px rgba(37,211,102,.35);}
+.submit-wa:hover{box-shadow:0 12px 34px rgba(37,211,102,.5);}
+.submit-full{width:100%;}
+.btn-row-mt{margin-top:.8rem;}
+.note{text-align:center;font-size:.74rem;color:var(--muted);margin-top:1rem;font-family:'Space Mono',monospace;}
+#ok{display:none;max-width:680px;margin:1.2rem auto 0;background:rgba(0,255,136,.1);color:var(--green);border:1px solid rgba(0,255,136,.3);border-radius:14px;padding:1.2rem;text-align:center;font-weight:700;font-size:1rem;}
+
+/* ===== CRÉNEAUX ===== */
+.slot-choice{display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap;max-width:760px;margin:0 auto 1.6rem;}
+.slot-opt{display:flex;flex-direction:column;align-items:center;gap:.25rem;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.6rem;min-width:210px;text-align:center;}
+.slot-opt strong{font-family:'Orbitron',sans-serif;font-size:.9rem;color:var(--accent);}
+.slot-opt span{font-family:'Space Mono',monospace;color:var(--gold);font-size:1.1rem;font-weight:700;}
+.slot-vs{font-family:'Orbitron',sans-serif;color:var(--accent2);font-size:1rem;font-weight:700;}
+.price-text{font-size:2.1rem !important;background:linear-gradient(135deg,var(--green),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.proj-chips{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin:1.4rem auto 0;max-width:640px;}
+.proj-chips span{background:rgba(0,212,255,.08);border:1px solid var(--border);border-radius:20px;padding:.4rem .9rem;font-size:.8rem;color:var(--text);font-family:'Space Mono',monospace;}
+
+/* ===== TARIFS ===== */
+.price-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:920px;margin:0 auto;align-items:stretch;}
+.price-main{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2rem;position:relative;overflow:hidden;text-align:center;}
+.price-main::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent2),var(--gold));}
+.price-label{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:2px;color:var(--accent);}
+.price-amount{font-family:'Orbitron',sans-serif;font-size:3.6rem;font-weight:900;color:var(--gold);line-height:1;margin:.4rem 0;}
+.price-amount span{font-size:1.5rem;margin-left:.15rem;}
+.price-per{font-size:.82rem;color:var(--muted);margin-bottom:1.3rem;}
+.price-incl{list-style:none;text-align:left;}
+.price-incl li{font-size:.85rem;color:var(--text);padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.price-promos{display:flex;flex-direction:column;gap:1rem;justify-content:center;}
+.promo{display:flex;align-items:center;gap:1.1rem;background:var(--card);border:1px solid rgba(0,255,136,.2);border-radius:14px;padding:1.1rem 1.3rem;transition:transform .3s,border-color .3s;}
+.promo:hover{transform:translateX(4px);border-color:rgba(0,255,136,.45);}
+.promo-pct{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.5rem;color:var(--green);flex-shrink:0;}
+.promo strong{color:var(--text);font-size:.95rem;}
+.promo small{color:var(--muted);font-size:.76rem;}
+.price-note{text-align:center;color:var(--muted);font-size:.82rem;margin-top:1.6rem;font-family:'Space Mono',monospace;}
+@media(max-width:680px){.price-wrap{grid-template-columns:1fr;}}
+
+/* ===== WHATSAPP FLOAT ===== */
+.wa-float{position:fixed;bottom:22px;right:22px;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:1.7rem;text-decoration:none;box-shadow:0 6px 22px rgba(37,211,102,.55);z-index:200;transition:transform .2s;}
+.wa-float:hover{transform:scale(1.12);}
+
+/* ===== FOOTER ===== */
+footer{background:var(--bg2);border-top:1px solid var(--border);text-align:center;padding:2.5rem 1.5rem;position:relative;z-index:1;}
+footer img{width:80px;border-radius:50%;background:#fff;padding:5px;margin-bottom:.8rem;}
+footer .fbrand{font-family:'Orbitron',sans-serif;font-size:1.1rem;color:var(--text);}
+footer .finfo{color:var(--muted);font-size:.85rem;margin-top:.6rem;line-height:1.8;}
+footer a{color:var(--gold);text-decoration:none;}
+
+@media(max-width:600px){section{padding:3rem 1.1rem;}.logo-img{width:135px;}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header>
+  <div class="hero-grid"></div>
+  <img src="logo-neutre.png" alt="Les Petits Génies de la Robotique" class="logo-img"/>
+  <div class="badge-top">☀️ STAGE D'ÉTÉ · TUNISIE · ROBOTIC ACADÉMIE</div>
+  <h1 class="brand">CAMP D'ÉTÉ ROBOTIQUE</h1>
+  <div class="brand-sub">LES PETITS GÉNIES DE LA ROBOTIQUE · TUNISIE 🇹🇳</div>
+  <div class="brand-sub" style="color:var(--accent2);margin-top:.45rem;">📍 TUNISIE · 🏫 ROBOTIC ACADÉMIE</div>
+  <p class="hero-tagline">Une semaine pour imaginer, programmer et réaliser de vrais projets avec <strong>Arduino, micro:bit, ESP32</strong> et la <strong>maison intelligente</strong> 🤖💡</p>
+  <div class="hero-tags">
+    <span class="tag">🧱 LEGO PROGRAMMABLE</span>
+    <span class="tag">🖨️ CONCEPTION 3D</span>
+    <span class="tag">🔌 ARDUINO · MICRO:BIT · ESP32</span>
+    <span class="tag">💻 PROGRAMMATION · 🤖 ROBOTIQUE</span>
+    <span class="tag">🌐 IoT &amp; INTELLIGENCE ARTIFICIELLE</span>
+  </div>
+  <a href="#inscription" class="cta-hero">🚀 Inscrire mon enfant</a>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#infos">// Infos</a>
+    <a href="#activites">// Activités</a>
+    <a href="#programme">// Programme</a>
+    <a href="#robot">// Projets</a>
+    <a href="#tarifs">// Tarifs</a>
+    <a href="#formation">// Formation</a>
+    <a href="#inscription">// Inscription</a>
+  </div>
+</nav>
+
+<!-- QUICK INFO -->
+<section id="infos">
+  <div class="section-header">
+    <span class="section-label">// EN BREF</span>
+    <h2 class="section-title">Le stage en un coup d'œil</h2>
+  </div>
+  <div class="quick">
+    <div class="qcard"><div class="ic">📅</div><div class="t">5 JOURS</div><div class="d">Du lundi au vendredi</div></div>
+    <div class="qcard"><div class="ic">⏰</div><div class="t">AU CHOIX</div><div class="d">9h-12h ou 12h-15h</div></div>
+    <div class="qcard"><div class="ic">🧩</div><div class="t">ATELIERS VARIÉS</div><div class="d">Lego · 3D · Électronique</div></div>
+    <div class="qcard"><div class="ic">🚀</div><div class="t">PROJETS CONCRETS</div><div class="d">Arduino · ESP32 · Maison connectée</div></div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="activites">
+  <div class="section-header">
+    <span class="section-label">// LE PROGRAMME PÉDAGOGIQUE</span>
+    <h2 class="section-title">Des activités variées &amp; complémentaires</h2>
+    <p class="section-sub">Chaque jour combine construction, conception et électronique programmable pour apprendre la vraie robotique en s'amusant.</p>
+  </div>
+  <div class="cards">
+    <div class="card c1">
+      <span class="card-icon">🧱</span>
+      <div class="card-title">Lego Programmable</div>
+      <p>Construire des machines en Lego et leur donner vie grâce à la programmation par blocs : moteurs, capteurs et défis robotiques.</p>
+    </div>
+    <div class="card c2">
+      <span class="card-icon">🖨️</span>
+      <div class="card-title">Conception 3D</div>
+      <p>Imaginer et modéliser des pièces en 3D sur ordinateur, puis les voir prendre forme. Créativité et design d'ingénieur au programme.</p>
+    </div>
+    <div class="card c3">
+      <span class="card-icon">⚡</span>
+      <div class="card-title">Électronique &amp; Objets connectés</div>
+      <p>Programmer de vrais projets avec <strong>Arduino</strong>, <strong>micro:bit</strong> et <strong>ESP32</strong> : capteurs, LED, alarmes et même une <strong>maison intelligente</strong> connectée.</p>
+    </div>
+    <div class="card c2">
+      <span class="card-icon">💻</span>
+      <div class="card-title">Programmation</div>
+      <p>Apprendre à coder pas à pas, du visuel (<strong>Scratch</strong>) au vrai code (<strong>Python</strong>, <strong>C</strong>) : logique, jeux et applications.</p>
+    </div>
+    <div class="card c1">
+      <span class="card-icon">🤖</span>
+      <div class="card-title">Robotique</div>
+      <p>Construire et piloter des robots, comprendre les moteurs, capteurs et algorithmes qui les font bouger et réagir.</p>
+    </div>
+    <div class="card c3">
+      <span class="card-icon">🌐</span>
+      <div class="card-title">IoT &amp; Intelligence Artificielle</div>
+      <p>Découvrir les objets connectés (<strong>IoT</strong>) et une initiation ludique à l'<strong>intelligence artificielle</strong> : capteurs intelligents, reconnaissance et automatisation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="programme">
+  <div class="section-header">
+    <span class="section-label">// EMPLOI DU TEMPS</span>
+    <h2 class="section-title">🗓️ Programme de la semaine</h2>
+    <p class="section-sub">Du lundi au vendredi, 3h par jour — au choix le matin ou l'après-midi. Même programme pour les deux créneaux.</p>
+  </div>
+  <div class="slot-choice">
+    <div class="slot-opt">🌅 <strong>Créneau MATIN</strong><span>9h00 → 12h00</span></div>
+    <div class="slot-vs">ou</div>
+    <div class="slot-opt">☀️ <strong>Créneau APRÈS-MIDI</strong><span>12h00 → 15h00</span></div>
+  </div>
+  <div class="sched-wrap">
+    <table>
+      <thead>
+        <tr><th>Déroulé (3h)</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="slot">Séance 1<br>(1h25)</td>
+          <td><span class="pill p1">🧱 Lego</span></td>
+          <td><span class="pill p3">⚡ Électro</span></td>
+          <td><span class="pill p4">🔌 Arduino</span></td>
+          <td><span class="pill p4">🏠 Maison connectée</span></td>
+          <td><span class="pill p4">🕹️ Grand défi en équipe</span></td>
+        </tr>
+        <tr><td class="slot">Pause</td><td colspan="5" class="pause">☕ Pause (15 min)</td></tr>
+        <tr>
+          <td class="slot">Séance 2<br>(1h20)</td>
+          <td><span class="pill p2">🖨️ 3D</span></td>
+          <td><span class="pill p4">🔌 micro:bit</span></td>
+          <td><span class="pill p4">📡 ESP32</span></td>
+          <td><span class="pill p2">🖨️ 3D</span></td>
+          <td><span class="pill p4">🎓 Remise des diplômes 🎉</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section id="robot">
+  <div class="finale">
+    <div class="big">🤖💡🏠</div>
+    <h2>Des projets concrets &amp; instructifs</h2>
+    <p>Tout au long du stage, votre enfant réalise de vrais projets qui donnent vie à la technologie : programmation avec <strong>Arduino</strong>, <strong>micro:bit</strong> et <strong>ESP32</strong>, création d'une <strong>maison intelligente</strong> (lumières, capteurs, alarme connectée) et bien d'autres projets ludiques et instructifs. Un véritable avant-goût du métier d'ingénieur !</p>
+    <div class="proj-chips">
+      <span>🔌 Arduino</span><span>🟩 micro:bit</span><span>📡 ESP32</span>
+      <span>🏠 Maison intelligente</span><span>🚦 Feux &amp; capteurs</span><span>🔔 Alarme connectée</span>
+      <span>🤖 Mini-robots</span><span>🎮 Jeux électroniques</span>
+    </div>
+    <div class="badge">🎓 Vendredi : grand défi en équipe &amp; remise des diplômes !</div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section id="tarifs">
+  <div class="section-header">
+    <span class="section-label">// TARIFS</span>
+    <h2 class="section-title">💶 Tarif &amp; réductions</h2>
+    <p class="section-sub">Une semaine complète tout compris : encadrement, matériel et projets concrets.</p>
+  </div>
+  <div class="price-wrap">
+    <div class="price-main">
+      <div class="price-label">TARIF DE LA SEMAINE</div>
+      <div class="price-amount price-text">Prix très<br>compétitif 🎯</div>
+      <div class="price-per">/ enfant · 5 jours · 3h par jour</div>
+      <ul class="price-incl">
+        <li>✅ Ateliers Lego, 3D &amp; Électronique</li>
+        <li>✅ Projets Arduino, micro:bit &amp; ESP32</li>
+        <li>✅ Création d'une maison intelligente</li>
+        <li>✅ Tout le matériel fourni</li>
+        <li>✅ Encadrement par des animateurs experts</li>
+      </ul>
+    </div>
+    <div class="price-promos">
+      <div class="promo"><span class="promo-pct">-10%</span><div><strong>Premiers inscrits</strong><br><small>Pour les premières inscriptions de la saison</small></div></div>
+      <div class="promo"><span class="promo-pct">-10%</span><div><strong>2ᵉ enfant</strong><br><small>Réduction supplémentaire pour un 2ᵉ enfant de la famille</small></div></div>
+      <div class="promo"><span class="promo-pct">-5%</span><div><strong>Réservation anticipée</strong><br><small>Pour toute inscription confirmée à l'avance</small></div></div>
+    </div>
+  </div>
+  <p class="price-note">💡 Nos tarifs sont très compétitifs — le montant exact et les réductions vous sont communiqués lors de votre inscription.</p>
+</section>
+
+<!-- FORMATION PERSONNALISÉE -->
+<section id="formation">
+  <div class="section-header">
+    <span class="section-label">// EN OPTION · TOUTE L'ANNÉE</span>
+    <h2 class="section-title">🎓 Formation personnalisée</h2>
+    <p class="section-sub">En plus du camp d'été, votre enfant peut suivre une formation sur mesure, adaptée à son niveau et à ses objectifs.</p>
+  </div>
+  <div class="cards">
+    <div class="card c3"><span class="card-icon">🧩</span><div class="card-title">Scratch</div><p>La programmation visuelle par blocs, idéale pour débuter en s'amusant.</p></div>
+    <div class="card c1"><span class="card-icon">🐍</span><div class="card-title">Python</div><p>Le langage moderne et puissant pour créer jeux, scripts et projets d'IA.</p></div>
+    <div class="card c2"><span class="card-icon">💻</span><div class="card-title">Programmation C</div><p>Les bases solides du code et de la logique, proches de l'électronique.</p></div>
+    <div class="card c1"><span class="card-icon">🖨️</span><div class="card-title">Conception 3D</div><p>Modéliser et imaginer des objets en 3D comme un vrai designer.</p></div>
+    <div class="card c3"><span class="card-icon">⚡</span><div class="card-title">Électronique</div><p>Circuits, capteurs et cartes programmables pour donner vie aux idées.</p></div>
+  </div>
+  <div class="slot-choice" style="margin-top:1.8rem;">
+    <div class="slot-opt">📘 <strong>Rythme DÉCOUVERTE</strong><span>15h / semaine</span></div>
+    <div class="slot-vs">ou</div>
+    <div class="slot-opt">📗 <strong>Rythme INTENSIF</strong><span>30h / semaine</span></div>
+  </div>
+  <p class="price-note">💡 Programme et planning adaptés à chaque enfant — détails et tarif communiqués à l'inscription.</p>
+</section>
+
+<!-- FORM -->
+<section id="inscription" class="form-sec" style="max-width:none;">
+  <div style="max-width:1100px;margin:0 auto;">
+  <div class="section-header">
+    <span class="section-label">// RÉSERVATION</span>
+    <h2 class="section-title">📝 Inscription</h2>
+    <p class="section-sub">Places limitées ! Réservez la place de votre enfant en quelques secondes.</p>
+  </div>
+  <form id="inscForm" onsubmit="return sendInscription(event);">
+    <div class="row">
+      <div class="field"><label>Prénom de l'enfant <span class="req">*</span></label><input id="f_prenom" type="text" required placeholder="Prénom"></div>
+      <div class="field"><label>Nom de l'enfant <span class="req">*</span></label><input id="f_nom" type="text" required placeholder="Nom"></div>
+    </div>
+    <div class="field"><label>Formule souhaitée <span class="req">*</span></label>
+      <select id="f_formule" aria-label="Formule souhaitée" required><option value="">— Choisir —</option>
+        <option>Camp d'été — 1 semaine</option>
+        <option>Formation personnalisée — 15h / semaine</option>
+        <option>Formation personnalisée — 30h / semaine</option>
+      </select>
+    </div>
+    <div class="row">
+      <div class="field"><label>Âge <span class="req">*</span></label>
+        <select id="f_age" aria-label="Âge de l'enfant" required><option value="">— Choisir —</option>
+          <option>6 ans</option><option>7 ans</option><option>8 ans</option><option>9 ans</option><option>10 ans</option>
+          <option>11 ans</option><option>12 ans</option><option>13 ans</option><option>14 ans</option>
+          <option>15 ans</option><option>16 ans</option><option>17 ans</option>
+        </select>
+      </div>
+      <div class="field"><label>Semaine choisie <span class="req">*</span></label>
+        <select id="f_semaine" aria-label="Semaine choisie" required><option value="">— Choisir —</option>
+          <option>1 au 5 juin 2026</option>
+          <option>8 au 12 juin 2026</option>
+          <option>15 au 19 juin 2026</option>
+          <option>22 au 26 juin 2026</option>
+          <option>29 juin au 3 juillet 2026</option>
+          <option>6 au 10 juillet 2026</option>
+          <option>13 au 17 juillet 2026</option>
+          <option>20 au 24 juillet 2026</option>
+          <option>27 au 31 juillet 2026</option>
+          <option>3 au 7 août 2026</option>
+          <option>10 au 14 août 2026</option>
+          <option>17 au 21 août 2026</option>
+          <option>24 au 28 août 2026</option>
+          <option>31 août au 4 septembre 2026</option>
+          <option>7 au 11 septembre 2026</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Créneau horaire <span class="req">*</span></label>
+      <select id="f_creneau" aria-label="Créneau horaire" required><option value="">— Choisir —</option>
+        <option>🌅 Matin — 9h à 12h</option>
+        <option>☀️ Après-midi — 12h à 15h</option>
+      </select>
+    </div>
+    <div class="field"><label>A-t-il déjà des connaissances en robotique ? <span class="req">*</span></label>
+      <select id="f_niveau" aria-label="Connaissances en robotique" required><option value="">— Choisir —</option>
+        <option>Débutant — aucune connaissance</option>
+        <option>Quelques notions</option>
+        <option>Intermédiaire — a déjà pratiqué</option>
+        <option>Confirmé — bonne expérience</option>
+      </select>
+    </div>
+    <div class="row">
+      <div class="field"><label>Nom du parent / tuteur <span class="req">*</span></label><input id="f_parent" type="text" required placeholder="Votre nom"></div>
+      <div class="field"><label>Téléphone / WhatsApp <span class="req">*</span></label><input id="f_tel" type="tel" required placeholder="Ex : 06 12 34 56 78"></div>
+    </div>
+    <div class="field"><label>Adresse e-mail <span class="req">*</span></label><input id="f_email" type="email" required placeholder="exemple@email.com"></div>
+    <div class="field"><label>Allergies / infos médicales (optionnel)</label><textarea id="f_med" rows="3" placeholder="Toute information utile pour l'équipe encadrante"></textarea></div>
+    <button type="submit" class="submit submit-full">✅ S'inscrire</button>
+    <div class="btn-row btn-row-mt">
+      <button type="button" class="submit submit-wa" onclick="sendWhatsApp()">📲 Ou via WhatsApp</button>
+      <button type="button" class="submit submit-email" onclick="sendEmail()">✉️ Ou par e-mail</button>
+    </div>
+    <p class="note">// Après « S'inscrire », vous recevez automatiquement un e-mail de confirmation avec le tarif. WhatsApp et e-mail restent disponibles en option.</p>
+  </form>
+  <div id="ok">✅ Votre inscription s'ouvre dans WhatsApp. Appuyez sur « Envoyer » pour la finaliser — nous vous renverrons les tarifs et la confirmation. À très vite ! 🤖</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="logo-neutre.png" alt="Logo"/>
+  <div class="fbrand">Les Petits Génies de la Robotique · Tunisie 🇹🇳</div>
+  <div class="finfo">
+    📍 110 Avenue de l'Environnement, Ezzahra — en face du Lycée Ibn Rachik &nbsp;·&nbsp; 🏫 Robotic Académie<br>
+    ☎️ Tél : <a href="tel:+21654500868">54 500 868</a> &nbsp;·&nbsp; 📱 WhatsApp : <a href="https://wa.me/21629200026">29 200 026</a> &nbsp;·&nbsp; ✉️ <a href="mailto:petitsgenies3@gmail.com">petitsgenies3@gmail.com</a><br>
+    ⭐ 10 ans d'expérience &nbsp;·&nbsp; 🤖 Stage d'été Robotique
+  </div>
+</footer>
+
+<!-- Bouton WhatsApp flottant -->
+<a class="wa-float" href="https://wa.me/21629200026?text=Bonjour%20Robotic%20Acad%C3%A9mie%20Tunisie%2C%20je%20souhaite%20des%20informations%20sur%20le%20Camp%20d%27%C3%A9t%C3%A9%20Robotique." target="_blank" title="Nous contacter sur WhatsApp">💬</a>
+
+<script>
+// Adresse e-mail de réception des inscriptions :
+var ACADEMY_EMAIL = "petitsgenies3@gmail.com";
+
+function v(id){return document.getElementById(id).value.trim();}
+function med(){return v('f_med')||'—';}
+
+function buildMessage(){
+  return "🤖 NOUVELLE INSCRIPTION — Camp d'été Robotique\n(Robotic Académie · Tunisie)\n\n"
+    +"👦 Enfant : "+v('f_prenom')+" "+v('f_nom')+" ("+v('f_age')+")\n"
+    +"🎓 Formule : "+v('f_formule')+"\n"
+    +"📅 Semaine : "+v('f_semaine')+"\n"
+    +"⏰ Créneau : "+v('f_creneau')+"\n"
+    +"🧠 Niveau robotique : "+v('f_niveau')+"\n"
+    +"👤 Parent : "+v('f_parent')+"\n"
+    +"📞 Téléphone : "+v('f_tel')+"\n"
+    +"✉️ E-mail : "+v('f_email')+"\n"
+    +"🩺 Infos médicales : "+med();
+}
+
+function confirmOk(msg){
+  var ok=document.getElementById('ok');
+  if(msg) ok.innerHTML=msg;
+  ok.style.display='block';
+  ok.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// Tarif selon la formule choisie (affiché dans l'e-mail de confirmation)
+function prixInfo(f){
+  f=f||'';
+  if(f.indexOf('15h')>-1) return "Formation personnalisee 15h/semaine : 100 dinars";
+  if(f.indexOf('30h')>-1) return "Formation personnalisee 30h/semaine : 180 dinars";
+  return "Camp d'ete 1 semaine : 90 dinars (-10% de reduction = 81 dinars)";
+}
+
+// Inscription principale → e-mail a l'academie + e-mail de confirmation au parent (FormSubmit)
+function sendInscription(e){
+  e.preventDefault();
+  var form=document.getElementById('inscForm');
+  if(!form.checkValidity()){form.reportValidity();return false;}
+  var enfant=(v('f_prenom')+" "+v('f_nom')).trim();
+  var auto="Bonjour "+v('f_parent')+",\n\n"
+    +"Merci ! Nous confirmons la reception de l'inscription de "+enfant+" ("+v('f_age')+") au Camp d'ete Robotique - Les Petits Genies de la Robotique.\n\n"
+    +"FORMULE : "+v('f_formule')+"\n"
+    +(v('f_semaine')?"SEMAINE : "+v('f_semaine')+"\n":"")
+    +(v('f_creneau')?"CRENEAU : "+v('f_creneau')+"\n":"")
+    +"\nVOTRE TARIF : "+prixInfo(v('f_formule'))+"\n\n"
+    +"Toutes nos formules :\n"
+    +"- Camp d'ete 1 semaine : 90 dinars (-10% = 81 dinars)\n"
+    +"- Formation personnalisee 15h/semaine : 100 dinars\n"
+    +"- Formation personnalisee 30h/semaine : 180 dinars\n\n"
+    +"Nous vous recontacterons tres vite pour finaliser les details.\n"
+    +"WhatsApp : 29 200 026 | Tel : 54 500 868\n"
+    +"Adresse : 110 Avenue de l'Environnement, Ezzahra (en face du Lycee Ibn Rachik)\n\n"
+    +"A bientot !\nLes Petits Genies de la Robotique";
+  var data={
+    _subject:"Nouvelle inscription — "+enfant,
+    _template:"table",
+    _autoresponse:auto,
+    _captcha:"false",
+    Formule:v('f_formule'), Prenom:v('f_prenom'), Nom:v('f_nom'), Age:v('f_age'),
+    Semaine:v('f_semaine'), Creneau:v('f_creneau'), Niveau:v('f_niveau'),
+    Parent:v('f_parent'), Telephone:v('f_tel'), email:v('f_email'), Infos_medicales:med()
+  };
+  confirmOk("📨 Envoi de votre inscription…");
+  fetch("https://formsubmit.co/ajax/"+ACADEMY_EMAIL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify(data)
+  }).then(function(r){return r.json();}).then(function(d){
+    if(d && (d.success===true||d.success==="true")){
+      confirmOk("✅ Merci ! L'inscription de votre enfant est bien enregistrée. Un e-mail de confirmation avec le tarif vient de vous être envoyé (pensez à vérifier vos spams). 🤖");
+      form.reset();
+    } else {
+      sendWhatsApp(); // repli si le service n'est pas encore activé
+    }
+  }).catch(function(){ sendWhatsApp(); });
+  return false;
+}
+
+// Inscription via WhatsApp (bouton vert)
+function sendWhatsApp(){
+  var form=document.getElementById('inscForm');
+  if(!form.checkValidity()){form.reportValidity();return;}
+  window.open("https://wa.me/21629200026?text="+encodeURIComponent(buildMessage()),"_blank");
+  confirmOk("✅ Votre inscription s'ouvre dans WhatsApp — appuyez sur « Envoyer » pour la finaliser. À très vite ! 🤖");
+  form.reset();
+}
+
+// Inscription par e-mail (envoi automatique vers la boîte mail de l'académie)
+function sendEmail(){
+  var form=document.getElementById('inscForm');
+  if(!form.checkValidity()){form.reportValidity();return;}
+  var subject="Inscription Camp d'été Robotique — "+v('f_prenom')+" "+v('f_nom');
+  var data={
+    _subject:subject,
+    _template:"table",
+    "Enfant":v('f_prenom')+" "+v('f_nom'),
+    "Age":v('f_age'),
+    "Formule":v('f_formule'),
+    "Semaine choisie":v('f_semaine'),
+    "Creneau horaire":v('f_creneau'),
+    "Niveau robotique":v('f_niveau'),
+    "Parent / tuteur":v('f_parent'),
+    "Telephone":v('f_tel'),
+    "Email du parent":v('f_email'),
+    "Infos medicales":med()
+  };
+  function mailtoFallback(){
+    window.location.href="mailto:"+ACADEMY_EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(buildMessage());
+    confirmOk("✅ Votre message d'inscription s'ouvre dans votre messagerie — appuyez sur « Envoyer » pour le transmettre. 🤖");
+  }
+  confirmOk("📨 Envoi de votre inscription en cours…");
+  fetch("https://formsubmit.co/ajax/"+ACADEMY_EMAIL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify(data)
+  }).then(function(r){return r.json();}).then(function(d){
+    if(d && (d.success===true || d.success==="true")){
+      confirmOk("✅ Merci ! Votre inscription a bien été envoyée. Nous vous recontacterons très vite avec les tarifs et la confirmation. 🤖");
+      form.reset();
+    } else {
+      mailtoFallback(); // page non hébergée ou service à activer → repli messagerie
+    }
+  }).catch(function(){ mailtoFallback(); });
+}
+</script>
+
+</body>
+</html>
